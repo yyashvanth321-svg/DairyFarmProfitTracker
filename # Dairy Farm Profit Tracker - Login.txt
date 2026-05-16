@@ -1,0 +1,3326 @@
+# Complete Dairy Farm Profit Tracker - Full SOP Document
+
+## Master Project Blueprint with Login + Kannada + All 5 Screens
+
+---
+
+## PART 1: PROJECT FOUNDATION
+
+### 1.1 Complete Project Structure
+```
+DairyFarmProfitTracker/
+├── app/
+│   ├── src/main/
+│   │   ├── java/com/dairyfarm/profittracker/
+│   │   │   │
+│   │   │   ├── 📁 data/
+│   │   │   │   ├── 📁 database/
+│   │   │   │   │   ├── AppDatabase.kt
+│   │   │   │   │   └── DatabaseModule.kt
+│   │   │   │   ├── 📁 entities/
+│   │   │   │   │   ├── User.kt
+│   │   │   │   │   ├── Income.kt
+│   │   │   │   │   ├── Expense.kt
+│   │   │   │   │   └── Cow.kt
+│   │   │   │   ├── 📁 dao/
+│   │   │   │   │   ├── UserDao.kt
+│   │   │   │   │   ├── IncomeDao.kt
+│   │   │   │   │   ├── ExpenseDao.kt
+│   │   │   │   │   └── CowDao.kt
+│   │   │   │   └── 📁 repository/
+│   │   │   │       ├── AuthRepository.kt
+│   │   │   │       ├── IncomeRepository.kt
+│   │   │   │       └── ExpenseRepository.kt
+│   │   │   │
+│   │   │   ├── 📁 ui/
+│   │   │   │   ├── 📁 auth/
+│   │   │   │   │   ├── SplashFragment.kt
+│   │   │   │   │   ├── LoginFragment.kt
+│   │   │   │   │   ├── RegisterFragment.kt
+│   │   │   │   │   └── AuthViewModel.kt
+│   │   │   │   ├── 📁 dashboard/
+│   │   │   │   │   ├── DashboardFragment.kt
+│   │   │   │   │   └── DashboardViewModel.kt
+│   │   │   │   ├── 📁 income/
+│   │   │   │   │   ├── AddIncomeFragment.kt
+│   │   │   │   │   └── IncomeViewModel.kt
+│   │   │   │   ├── 📁 expense/
+│   │   │   │   │   ├── AddExpenseFragment.kt
+│   │   │   │   │   └── ExpenseViewModel.kt
+│   │   │   │   ├── 📁 cowanalysis/
+│   │   │   │   │   ├── CowAnalysisFragment.kt
+│   │   │   │   │   ├── CowAnalysisViewModel.kt
+│   │   │   │   │   └── CowAnalysisAdapter.kt
+│   │   │   │   └── 📁 reports/
+│   │   │   │       ├── MonthlyReportFragment.kt
+│   │   │   │       └── ReportViewModel.kt
+│   │   │   │
+│   │   │   ├── 📁 utils/
+│   │   │   │   ├── SessionManager.kt
+│   │   │   │   ├── LanguageHelper.kt
+│   │   │   │   ├── PasswordUtils.kt
+│   │   │   │   ├── DateUtils.kt
+│   │   │   │   ├── CurrencyUtils.kt
+│   │   │   │   └── ReportGenerator.kt
+│   │   │   │
+│   │   │   └── MainActivity.kt
+│   │   │
+│   │   └── res/
+│   │       ├── 📁 layout/
+│   │       │   ├── activity_main.xml
+│   │       │   ├── fragment_splash.xml
+│   │       │   ├── fragment_login.xml
+│   │       │   ├── fragment_register.xml
+│   │       │   ├── fragment_dashboard.xml
+│   │       │   ├── fragment_add_income.xml
+│   │       │   ├── fragment_add_expense.xml
+│   │       │   ├── fragment_cow_analysis.xml
+│   │       │   ├── fragment_monthly_report.xml
+│   │       │   └── item_cow_analysis.xml
+│   │       ├── 📁 values/
+│   │       │   ├── strings.xml         (English)
+│   │       │   ├── colors.xml
+│   │       │   ├── themes.xml
+│   │       │   └── dimens.xml
+│   │       ├── 📁 values-kn/
+│   │       │   └── strings.xml         (ಕನ್ನಡ Kannada)
+│   │       ├── 📁 navigation/
+│   │       │   └── nav_graph.xml
+│   │       ├── 📁 menu/
+│   │       │   └── bottom_nav_menu.xml
+│   │       ├── 📁 drawable/
+│   │       │   └── (all drawable resources)
+│   │       └── 📁 anim/
+│   │           └── (all animation files)
+│   │
+│   └── build.gradle (app)
+│
+└── build.gradle (project)
+```
+
+### 1.2 build.gradle (App Level) - All Dependencies
+```kotlin
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp")
+    id("androidx.navigation.safeargs.kotlin")
+}
+
+android {
+    namespace = "com.dairyfarm.profittracker"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.dairyfarm.profittracker"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildFeatures {
+        viewBinding = true
+        dataBinding = true
+    }
+
+    // Support Kannada and other Indian scripts
+    defaultConfig {
+        resourceConfigurations += listOf("en", "kn")
+    }
+}
+
+dependencies {
+    // ── CORE ANDROID ─────────────────────────────
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("androidx.fragment:fragment-ktx:1.6.2")
+
+    // ── MATERIAL DESIGN 3 ─────────────────────────
+    implementation("com.google.android.material:material:1.11.0")
+
+    // ── NAVIGATION COMPONENT ─────────────────────
+    implementation("androidx.navigation:navigation-fragment-ktx:2.7.6")
+    implementation("androidx.navigation:navigation-ui-ktx:2.7.6")
+
+    // ── ROOM DATABASE ─────────────────────────────
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+
+    // ── MPANDROIDCHART (Pie Chart) ────────────────
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+    // ── COROUTINES ────────────────────────────────
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+
+    // ── PDF GENERATION ────────────────────────────
+    // Android built-in PdfDocument (no extra dependency needed)
+    // Optional iText for advanced PDF:
+    // implementation("com.itextpdf:itextg:5.5.10")
+
+    // ── SPLASH SCREEN ─────────────────────────────
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
+    // ── TESTING ───────────────────────────────────
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+}
+```
+
+### 1.3 build.gradle (Project Level)
+```kotlin
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // Required for MPAndroidChart
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+```
+
+---
+
+## PART 2: RESOURCE FILES
+
+### 2.1 Colors - colors.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── PRIMARY BRAND COLORS ────────────────── -->
+    <color name="profit_green">#2D6A4F</color>
+    <color name="profit_green_light">#52B788</color>
+    <color name="profit_green_dark">#1B4332</color>
+    <color name="green_container">#D8F3DC</color>
+
+    <!-- ── LOSS / ERROR COLORS ──────────────────── -->
+    <color name="loss_red">#C1121F</color>
+    <color name="loss_red_light">#E63946</color>
+    <color name="red_container">#FFE8E8</color>
+
+    <!-- ── EXPENSE CATEGORY COLORS ──────────────── -->
+    <color name="fodder_orange">#FF6B35</color>
+    <color name="fodder_orange_bg">#FFF0EB</color>
+    <color name="medical_red">#E63946</color>
+    <color name="medical_red_bg">#FFEBEE</color>
+    <color name="labor_blue">#457B9D</color>
+    <color name="labor_blue_bg">#E8F4FD</color>
+
+    <!-- ── UI ACCENT COLORS ──────────────────────── -->
+    <color name="primary_blue">#457B9D</color>
+    <color name="primary_blue_dark">#1D3557</color>
+    <color name="accent_gold">#F4A261</color>
+    <color name="whatsapp_green">#25D366</color>
+
+    <!-- ── TEXT COLORS ───────────────────────────── -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_hint">#999999</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_white_70">#B3FFFFFF</color>
+
+    <!-- ── BACKGROUND COLORS ─────────────────────── -->
+    <color name="surface_background">#F8F9FA</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="chip_background">#EEF2FF</color>
+    <color name="divider_color">#E8E8E8</color>
+
+    <!-- ── CHART COLORS ──────────────────────────── -->
+    <color name="chart_fodder">#FF6B35</color>
+    <color name="chart_medical">#E63946</color>
+    <color name="chart_labor">#457B9D</color>
+    <color name="chart_center_hole">#FFFFFF</color>
+
+    <!-- ── PROGRESS BAR COLORS ───────────────────── -->
+    <color name="progress_high">#2D6A4F</color>
+    <color name="progress_medium">#F4A261</color>
+    <color name="progress_low">#E63946</color>
+    <color name="progress_background">#E0E0E0</color>
+</resources>
+```
+
+### 2.2 Dimensions - dimens.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── SPACING ───────────────────────────────── -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+
+    <!-- ── CARD CORNERS ──────────────────────────── -->
+    <dimen name="corner_sm">8dp</dimen>
+    <dimen name="corner_md">12dp</dimen>
+    <dimen name="corner_lg">16dp</dimen>
+    <dimen name="corner_xl">20dp</dimen>
+    <dimen name="corner_round">50dp</dimen>
+
+    <!-- ── CARD ELEVATION ────────────────────────── -->
+    <dimen name="elevation_low">2dp</dimen>
+    <dimen name="elevation_mid">4dp</dimen>
+    <dimen name="elevation_high">8dp</dimen>
+
+    <!-- ── TEXT SIZES ────────────────────────────── -->
+    <dimen name="text_xs">10sp</dimen>
+    <dimen name="text_sm">12sp</dimen>
+    <dimen name="text_md">14sp</dimen>
+    <dimen name="text_lg">16sp</dimen>
+    <dimen name="text_xl">20sp</dimen>
+    <dimen name="text_xxl">24sp</dimen>
+    <dimen name="text_hero">36sp</dimen>
+    <dimen name="text_display">48sp</dimen>
+
+    <!-- ── BUTTON HEIGHTS ────────────────────────── -->
+    <dimen name="btn_height_sm">40dp</dimen>
+    <dimen name="btn_height_md">48dp</dimen>
+    <dimen name="btn_height_lg">56dp</dimen>
+
+    <!-- ── COMPONENT HEIGHTS ─────────────────────── -->
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="header_height">220dp</dimen>
+    <dimen name="chart_height">220dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+</resources>
+```
+
+### 2.3 English Strings - res/values/strings.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- APP -->
+    <string name="app_name">Dairy Farm Profit Tracker</string>
+
+    <!-- SPLASH -->
+    <string name="splash_tagline">Smart Farming. Better Profits.</string>
+    <string name="splash_loading">Loading your farm data…</string>
+    <string name="splash_version">Version 1.0</string>
+
+    <!-- LOGIN -->
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Log in to manage your dairy farm</string>
+    <string name="label_phone_number">Mobile Number</string>
+    <string name="label_password">Password</string>
+    <string name="hint_phone">Enter 10-digit mobile number</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_login_loading">Logging in…</string>
+    <string name="text_no_account">Don\'t have an account?</string>
+    <string name="btn_register">Register Here</string>
+    <string name="btn_forgot_password">Forgot Password?</string>
+    <string name="text_or_divider">OR</string>
+    <string name="btn_guest_login">Continue as Guest</string>
+    <string name="login_choose_language">Language / ಭಾಷೆ</string>
+
+    <!-- LOGIN ERRORS -->
+    <string name="error_phone_empty">Please enter your mobile number</string>
+    <string name="error_phone_invalid">Enter a valid 10-digit number</string>
+    <string name="error_password_empty">Please enter your password</string>
+    <string name="error_password_short">Minimum 6 characters required</string>
+    <string name="error_invalid_credentials">Wrong mobile number or password</string>
+    <string name="error_user_not_found">No account found. Please register</string>
+
+    <!-- REGISTER -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Register your dairy farm profile</string>
+    <string name="label_farmer_name">Farmer Name</string>
+    <string name="label_farm_name">Farm Name</string>
+    <string name="label_village">Village / Town</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="hint_farmer_name">Your full name</string>
+    <string name="hint_farm_name">e.g., Lakshmi Dairy Farm</string>
+    <string name="hint_village">Your village or town</string>
+    <string name="hint_confirm_password">Re-enter password</string>
+    <string name="btn_create_account">Create Account</string>
+    <string name="text_already_account">Already have an account?</string>
+    <string name="btn_go_login">Login</string>
+    <string name="register_success">Account created! Welcome!</string>
+    <string name="error_name_empty">Please enter your name</string>
+    <string name="error_farm_name_empty">Please enter farm name</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_phone_exists">Mobile number already registered</string>
+
+    <!-- DASHBOARD -->
+    <string name="dashboard_title">My Farm Dashboard</string>
+    <string name="label_financial_health">This Month — Financial Health</string>
+    <string name="label_profit">✓ PROFIT</string>
+    <string name="label_loss">✗ LOSS</string>
+    <string name="label_profit_per_liter">Profit per Liter</string>
+    <string name="label_total_liters">Total Liters</string>
+    <string name="label_total_income_dash">Total Income</string>
+    <string name="label_where_money_goes">Where Your Money Goes</string>
+    <string name="label_view_details">View Cow Details →</string>
+    <string name="btn_add_income">+ Add Income</string>
+    <string name="btn_add_expense">+ Add Expense</string>
+    <string name="label_no_data">No records yet.\nTap + Add Income to start!</string>
+    <string name="label_good_morning">Good Morning</string>
+    <string name="label_good_evening">Good Evening</string>
+
+    <!-- MILK SLIP / INCOME -->
+    <string name="income_title">Log Milk Slip</string>
+    <string name="label_select_cow">Select Cow</string>
+    <string name="label_liters_produced">Liters Produced</string>
+    <string name="label_fat_percentage">Fat %</string>
+    <string name="label_price_per_liter">Price per Liter (₹)</string>
+    <string name="label_estimated_value">Estimated Value</string>
+    <string name="label_add_note">Add a note (optional)</string>
+    <string name="hint_liters">0.0</string>
+    <string name="hint_fat">0.0</string>
+    <string name="hint_note">e.g., Morning collection</string>
+    <string name="btn_save_slip">SAVE SLIP</string>
+    <string name="btn_saved_success">✓ Saved!</string>
+    <string name="income_saved_success">Milk slip saved successfully!</string>
+    <string name="suffix_liters">L</string>
+    <string name="suffix_percent">%</string>
+    <string name="label_today">Today</string>
+    <string name="error_select_cow">Please select a cow</string>
+    <string name="error_enter_liters">Enter valid liters amount</string>
+    <string name="error_enter_fat">Enter fat percentage</string>
+
+    <!-- EXPENSE -->
+    <string name="expense_title">Log Expense</string>
+    <string name="label_select_category">Select Expense Category</string>
+    <string name="category_fodder">Fodder</string>
+    <string name="category_medical">Medical</string>
+    <string name="category_labor">Labor</string>
+    <string name="label_fodder_expense">Fodder Expense</string>
+    <string name="label_medical_expense">Medical Expense</string>
+    <string name="label_labor_expense">Labor Expense</string>
+    <string name="label_amount">Amount (₹)</string>
+    <string name="hint_expense_note">e.g., Bought 2 bags of feed</string>
+    <string name="btn_save_expense">SAVE EXPENSE</string>
+    <string name="expense_saved_success">Expense saved successfully!</string>
+    <string name="error_select_category">Please select a category</string>
+    <string name="error_enter_amount">Enter a valid amount</string>
+
+    <!-- COW ANALYSIS -->
+    <string name="cow_analysis_title">Cow-wise Analysis</string>
+    <string name="label_all_cows_month">All Cows — This Month</string>
+    <string name="btn_sort_profitable">Sort: Most Profitable</string>
+    <string name="btn_sort_liters">Sort: Most Liters</string>
+    <string name="label_avg_fat">Avg Fat</string>
+    <string name="label_per_liter">/ Liter</string>
+    <string name="label_liters_month">Liters this month</string>
+    <string name="label_profitability">Profitability</string>
+    <string name="label_no_cows">No cow records found</string>
+
+    <!-- MONTHLY REPORT -->
+    <string name="report_title">Monthly Report</string>
+    <string name="label_this_month">This Month</string>
+    <string name="label_last_month">Last Month</string>
+    <string name="label_financial_summary">Financial Summary</string>
+    <string name="label_total_income">Total Income</string>
+    <string name="label_total_expenses">Total Expenses</string>
+    <string name="label_net_profit">Net Profit / Loss</string>
+    <string name="label_fodder_exp">🌾 Fodder</string>
+    <string name="label_medical_exp">💊 Medical</string>
+    <string name="label_labor_exp">👷 Labor</string>
+    <string name="btn_download_pdf">📄 Download PDF Report</string>
+    <string name="btn_share_whatsapp">Share on WhatsApp</string>
+    <string name="btn_share_email">Share via Email</string>
+    <string name="pdf_generating">Generating PDF…</string>
+    <string name="pdf_success">PDF saved to Downloads!</string>
+    <string name="pdf_error">Error creating PDF. Try again.</string>
+    <string name="label_cow_breakdown">Cow-wise Breakdown</string>
+
+    <!-- NAVIGATION -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_cows">Cows</string>
+    <string name="nav_reports">Reports</string>
+
+    <!-- SETTINGS / COMMON -->
+    <string name="label_choose_language">Choose App Language</string>
+    <string name="language_english">🇬🇧 English</string>
+    <string name="language_kannada">🇮🇳 ಕನ್ನಡ (Kannada)</string>
+    <string name="language_changed">Language updated. Restarting…</string>
+    <string name="label_logged_in_as">Logged in as</string>
+    <string name="btn_logout">Logout</string>
+    <string name="logout_confirm">Are you sure you want to logout?</string>
+    <string name="btn_yes">Yes, Logout</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_ok">OK</string>
+    <string name="error_generic">Something went wrong. Try again.</string>
+    <string name="label_loading">Loading…</string>
+    <string name="currency_symbol">₹</string>
+    <string name="label_date">Date</string>
+    <string name="label_note">Note</string>
+</resources>
+```
+
+### 2.4 Kannada Strings - res/values-kn/strings.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- APP -->
+    <string name="app_name">ಡೇರಿ ಫಾರ್ಮ್ ಲಾಭ ಟ್ರ್ಯಾಕರ್</string>
+
+    <!-- SPLASH -->
+    <string name="splash_tagline">ಸ್ಮಾರ್ಟ್ ಕೃಷಿ. ಉತ್ತಮ ಲಾಭ.</string>
+    <string name="splash_loading">ನಿಮ್ಮ ಫಾರ್ಮ್ ಡೇಟಾ ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="splash_version">ಆವೃತ್ತಿ 1.0</string>
+
+    <!-- LOGIN -->
+    <string name="login_title">ಮರಳಿ ಸ್ವಾಗತ!</string>
+    <string name="login_subtitle">ನಿಮ್ಮ ಡೇರಿ ಫಾರ್ಮ್ ನಿರ್ವಹಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ</string>
+    <string name="label_phone_number">ಮೊಬೈಲ್ ನಂಬರ್</string>
+    <string name="label_password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="hint_phone">೧೦ ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ</string>
+    <string name="hint_password">ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ</string>
+    <string name="btn_login">ಲಾಗಿನ್</string>
+    <string name="btn_login_loading">ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="text_no_account">ಖಾತೆ ಇಲ್ಲವೇ?</string>
+    <string name="btn_register">ಇಲ್ಲಿ ನೋಂದಾಯಿಸಿ</string>
+    <string name="btn_forgot_password">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?</string>
+    <string name="text_or_divider">ಅಥವಾ</string>
+    <string name="btn_guest_login">ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ</string>
+    <string name="login_choose_language">Language / ಭಾಷೆ</string>
+
+    <!-- LOGIN ERRORS -->
+    <string name="error_phone_empty">ದಯವಿಟ್ಟು ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ</string>
+    <string name="error_phone_invalid">ಮಾನ್ಯವಾದ ೧೦ ಅಂಕಿಯ ನಂಬರ್ ನಮೂದಿಸಿ</string>
+    <string name="error_password_empty">ದಯವಿಟ್ಟು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ</string>
+    <string name="error_password_short">ಕನಿಷ್ಠ ೬ ಅಕ್ಷರಗಳು ಅಗತ್ಯ</string>
+    <string name="error_invalid_credentials">ತಪ್ಪಾದ ಮೊಬೈಲ್ ನಂಬರ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="error_user_not_found">ಖಾತೆ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ನೋಂದಾಯಿಸಿ</string>
+
+    <!-- REGISTER -->
+    <string name="register_title">ಖಾತೆ ತೆರೆಯಿರಿ</string>
+    <string name="register_subtitle">ನಿಮ್ಮ ಡೇರಿ ಫಾರ್ಮ್ ನೋಂದಾಯಿಸಿ</string>
+    <string name="label_farmer_name">ರೈತರ ಹೆಸರು</string>
+    <string name="label_farm_name">ಫಾರ್ಮ್ ಹೆಸರು</string>
+    <string name="label_village">ಗ್ರಾಮ / ಪಟ್ಟಣ</string>
+    <string name="label_confirm_password">ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ</string>
+    <string name="hint_farmer_name">ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು</string>
+    <string name="hint_farm_name">ಉದಾ: ಲಕ್ಷ್ಮಿ ಡೇರಿ ಫಾರ್ಮ್</string>
+    <string name="hint_village">ನಿಮ್ಮ ಗ್ರಾಮ ಅಥವಾ ಪಟ್ಟಣ</string>
+    <string name="hint_confirm_password">ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ</string>
+    <string name="btn_create_account">ಖಾತೆ ತೆರೆಯಿರಿ</string>
+    <string name="text_already_account">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?</string>
+    <string name="btn_go_login">ಲಾಗಿನ್</string>
+    <string name="register_success">ಖಾತೆ ರಚಿಸಲಾಗಿದೆ! ಸ್ವಾಗತ!</string>
+    <string name="error_name_empty">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ</string>
+    <string name="error_farm_name_empty">ದಯವಿಟ್ಟು ಫಾರ್ಮ್ ಹೆಸರು ನಮೂದಿಸಿ</string>
+    <string name="error_password_mismatch">ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ</string>
+    <string name="error_phone_exists">ಈ ಮೊಬೈಲ್ ನಂಬರ್ ಈಗಾಗಲೇ ನೋಂದಾಯಿತವಾಗಿದೆ</string>
+
+    <!-- DASHBOARD -->
+    <string name="dashboard_title">ನನ್ನ ಫಾರ್ಮ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</string>
+    <string name="label_financial_health">ಈ ತಿಂಗಳು — ಆರ್ಥಿಕ ಸ್ಥಿತಿ</string>
+    <string name="label_profit">✓ ಲಾಭ</string>
+    <string name="label_loss">✗ ನಷ್ಟ</string>
+    <string name="label_profit_per_liter">ಪ್ರತಿ ಲೀಟರ್ ಲಾಭ</string>
+    <string name="label_total_liters">ಒಟ್ಟು ಲೀಟರ್‌ಗಳು</string>
+    <string name="label_total_income_dash">ಒಟ್ಟು ಆದಾಯ</string>
+    <string name="label_where_money_goes">ನಿಮ್ಮ ಹಣ ಎಲ್ಲಿ ಹೋಗುತ್ತದೆ</string>
+    <string name="label_view_details">ಹಸು ವಿವರ ನೋಡಿ →</string>
+    <string name="btn_add_income">+ ಆದಾಯ ಸೇರಿಸಿ</string>
+    <string name="btn_add_expense">+ ಖರ್ಚು ಸೇರಿಸಿ</string>
+    <string name="label_no_data">ದಾಖಲೆ ಇಲ್ಲ.\n+ ಆದಾಯ ಸೇರಿಸಿ ಒತ್ತಿ ಪ್ರಾರಂಭಿಸಿ!</string>
+    <string name="label_good_morning">ಶುಭೋದಯ</string>
+    <string name="label_good_evening">ಶುಭ ಸಂಜೆ</string>
+
+    <!-- MILK SLIP / INCOME -->
+    <string name="income_title">ಹಾಲಿನ ಚೀಟಿ ನಮೂದಿಸಿ</string>
+    <string name="label_select_cow">ಹಸು ಆಯ್ಕೆ ಮಾಡಿ</string>
+    <string name="label_liters_produced">ಉತ್ಪಾದಿಸಿದ ಲೀಟರ್‌ಗಳು</string>
+    <string name="label_fat_percentage">ಕೊಬ್ಬಿನ ಶೇಕಡಾ</string>
+    <string name="label_price_per_liter">ಪ್ರತಿ ಲೀಟರ್ ಬೆಲೆ (₹)</string>
+    <string name="label_estimated_value">ಅಂದಾಜು ಮೊತ್ತ</string>
+    <string name="label_add_note">ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ (ಐಚ್ಛಿಕ)</string>
+    <string name="hint_liters">0.0</string>
+    <string name="hint_fat">0.0</string>
+    <string name="hint_note">ಉದಾ: ಬೆಳಿಗ್ಗೆ ಸಂಗ್ರಹ</string>
+    <string name="btn_save_slip">ಚೀಟಿ ಉಳಿಸಿ</string>
+    <string name="btn_saved_success">✓ ಉಳಿಸಲಾಗಿದೆ!</string>
+    <string name="income_saved_success">ಹಾಲಿನ ಚೀಟಿ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!</string>
+    <string name="suffix_liters">ಲೀ</string>
+    <string name="suffix_percent">%</string>
+    <string name="label_today">ಇಂದು</string>
+    <string name="error_select_cow">ದಯವಿಟ್ಟು ಹಸು ಆಯ್ಕೆ ಮಾಡಿ</string>
+    <string name="error_enter_liters">ಸಾಮರ್ಥ್ಯ ನಮೂದಿಸಿ</string>
+    <string name="error_enter_fat">ಕೊಬ್ಬಿನ ಶೇಕಡಾ ನಮೂದಿಸಿ</string>
+
+    <!-- EXPENSE -->
+    <string name="expense_title">ಖರ್ಚು ನಮೂದಿಸಿ</string>
+    <string name="label_select_category">ಖರ್ಚಿನ ವರ್ಗ ಆಯ್ಕೆ ಮಾಡಿ</string>
+    <string name="category_fodder">ಮೇವು</string>
+    <string name="category_medical">ವೈದ್ಯಕೀಯ</string>
+    <string name="category_labor">ಕಾರ್ಮಿಕ</string>
+    <string name="label_fodder_expense">ಮೇವು ಖರ್ಚು</string>
+    <string name="label_medical_expense">ವೈದ್ಯಕೀಯ ಖರ್ಚು</string>
+    <string name="label_labor_expense">ಕಾರ್ಮಿಕ ಖರ್ಚು</string>
+    <string name="label_amount">ಮೊತ್ತ (₹)</string>
+    <string name="hint_expense_note">ಉದಾ: ೨ ಚೀಲ ಮೇವು ಖರೀದಿಸಿದೆ</string>
+    <string name="btn_save_expense">ಖರ್ಚು ಉಳಿಸಿ</string>
+    <string name="expense_saved_success">ಖರ್ಚು ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!</string>
+    <string name="error_select_category">ದಯವಿಟ್ಟು ವರ್ಗ ಆಯ್ಕೆ ಮಾಡಿ</string>
+    <string name="error_enter_amount">ಮಾನ್ಯ ಮೊತ್ತ ನಮೂದಿಸಿ</string>
+
+    <!-- COW ANALYSIS -->
+    <string name="cow_analysis_title">ಹಸು-ವಾರು ವಿಶ್ಲೇಷಣೆ</string>
+    <string name="label_all_cows_month">ಎಲ್ಲಾ ಹಸುಗಳು — ಈ ತಿಂಗಳು</string>
+    <string name="btn_sort_profitable">ವಿಂಗಡಿಸಿ: ಹೆಚ್ಚು ಲಾಭ</string>
+    <string name="btn_sort_liters">ವಿಂಗಡಿಸಿ: ಹೆಚ್ಚು ಲೀಟರ್</string>
+    <string name="label_avg_fat">ಸರಾಸರಿ ಕೊಬ್ಬು</string>
+    <string name="label_per_liter">/ ಲೀಟರ್</string>
+    <string name="label_liters_month">ಈ ತಿಂಗಳ ಲೀಟರ್‌ಗಳು</string>
+    <string name="label_profitability">ಲಾಭದಾಯಕತೆ</string>
+    <string name="label_no_cows">ಹಸುವಿನ ದಾಖಲೆ ಇಲ್ಲ</string>
+
+    <!-- MONTHLY REPORT -->
+    <string name="report_title">ಮಾಸಿಕ ವರದಿ</string>
+    <string name="label_this_month">ಈ ತಿಂಗಳು</string>
+    <string name="label_last_month">ಕಳೆದ ತಿಂಗಳು</string>
+    <string name="label_financial_summary">ಆರ್ಥಿಕ ಸಾರಾಂಶ</string>
+    <string name="label_total_income">ಒಟ್ಟು ಆದಾಯ</string>
+    <string name="label_total_expenses">ಒಟ್ಟು ಖರ್ಚು</string>
+    <string name="label_net_profit">ನಿವ್ವಳ ಲಾಭ / ನಷ್ಟ</string>
+    <string name="label_fodder_exp">🌾 ಮೇವು</string>
+    <string name="label_medical_exp">💊 ವೈದ್ಯಕೀಯ</string>
+    <string name="label_labor_exp">👷 ಕಾರ್ಮಿಕ</string>
+    <string name="btn_download_pdf">📄 PDF ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="btn_share_whatsapp">ವಾಟ್ಸ್‌ಆಪ್‌ನಲ್ಲಿ ಹಂಚಿ</string>
+    <string name="btn_share_email">ಇಮೇಲ್ ಮೂಲಕ ಹಂಚಿ</string>
+    <string name="pdf_generating">PDF ತಯಾರಾಗುತ್ತಿದೆ…</string>
+    <string name="pdf_success">PDF ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!</string>
+    <string name="pdf_error">PDF ರಚಿಸಲು ದೋಷ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="label_cow_breakdown">ಹಸು-ವಾರು ವಿವರ</string>
+
+    <!-- NAVIGATION -->
+    <string name="nav_dashboard">ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</string>
+    <string name="nav_cows">ಹಸುಗಳು</string>
+    <string name="nav_reports">ವರದಿಗಳು</string>
+
+    <!-- SETTINGS / COMMON -->
+    <string name="label_choose_language">ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ</string>
+    <string name="language_english">🇬🇧 English</string>
+    <string name="language_kannada">🇮🇳 ಕನ್ನಡ (Kannada)</string>
+    <string name="language_changed">ಭಾಷೆ ಬದಲಾಯಿಸಲಾಗಿದೆ. ಮರುಪ್ರಾರಂಭ…</string>
+    <string name="label_logged_in_as">ಲಾಗಿನ್ ಆಗಿದ್ದಾರೆ</string>
+    <string name="btn_logout">ಲಾಗ್‌ಔಟ್</string>
+    <string name="logout_confirm">ನೀವು ಖಂಡಿತ ಲಾಗ್‌ಔಟ್ ಆಗಲು ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="btn_yes">ಹೌದು, ಲಾಗ್‌ಔಟ್</string>
+    <string name="btn_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="btn_save">ಉಳಿಸಿ</string>
+    <string name="btn_ok">ಸರಿ</string>
+    <string name="error_generic">ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="label_loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="currency_symbol">₹</string>
+    <string name="label_date">ದಿನಾಂಕ</string>
+    <string name="label_note">ಟಿಪ್ಪಣಿ</string>
+</resources>
+```
+
+### 2.5 Themes - themes.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- BASE APP THEME - Material Design 3 -->
+    <style name="Theme.DairyFarm" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/profit_green</item>
+        <item name="colorOnPrimary">@color/text_white</item>
+        <item name="colorPrimaryContainer">@color/green_container</item>
+        <item name="colorOnPrimaryContainer">@color/profit_green_dark</item>
+        <item name="colorSecondary">@color/primary_blue</item>
+        <item name="colorError">@color/loss_red</item>
+        <item name="colorSurface">@color/card_white</item>
+        <item name="colorSurfaceVariant">@color/surface_background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:windowBackground">@color/surface_background</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- SPLASH SCREEN THEME -->
+    <style name="Theme.DairyFarm.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/profit_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_cow_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.DairyFarm</item>
+    </style>
+
+    <!-- INPUT FIELD STYLE -->
+    <style name="DairyInputLayout"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/profit_green</item>
+        <item name="hintTextColor">@color/profit_green</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- PRIMARY BUTTON STYLE -->
+    <style name="DairyButton.Primary"
+        parent="Widget.Material3.Button">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="backgroundTint">@color/profit_green</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- OUTLINED BUTTON STYLE -->
+    <style name="DairyButton.Outlined"
+        parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="strokeColor">@color/profit_green</item>
+        <item name="android:textColor">@color/profit_green</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- TABLE ROW STYLES for Report Screen -->
+    <style name="TableRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingVertical">10dp</item>
+    </style>
+
+    <style name="TableLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TableValue.Green">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/profit_green</item>
+    </style>
+
+    <style name="TableValue.Red">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/loss_red</item>
+    </style>
+
+</resources>
+```
+
+---
+
+## PART 3: DATABASE LAYER
+
+### 3.1 All Entity Classes
+
+#### User.kt
+```kotlin
+package com.dairyfarm.profittracker.data.entities
+
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "user_table",
+    indices = [Index(value = ["phoneNumber"], unique = true)]
+)
+data class User(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val farmerName: String,
+    val farmName: String,
+    val village: String = "",
+    val phoneNumber: String,
+    val passwordHash: String,
+    val preferredLanguage: String = "en",
+    val createdAt: Long = System.currentTimeMillis(),
+    val lastLoginAt: Long = System.currentTimeMillis(),
+    val isGuest: Boolean = false
+)
+```
+
+#### Income.kt
+```kotlin
+package com.dairyfarm.profittracker.data.entities
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "income_table")
+data class Income(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val userId: Int,               // Links to logged-in user
+    val cowId: String,             // e.g., "COW-001"
+    val litersProduced: Double,
+    val fatPercentage: Double,
+    val pricePerLiter: Double,
+    val totalAmount: Double,       // Calculated: liters × price
+    val date: Long,
+    val note: String = "",
+    val createdAt: Long = System.currentTimeMillis()
+)
+```
+
+#### Expense.kt
+```kotlin
+package com.dairyfarm.profittracker.data.entities
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "expense_table")
+data class Expense(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val userId: Int,
+    val category: ExpenseCategory,
+    val amount: Double,
+    val note: String = "",
+    val date: Long,
+    val cowId: String? = null,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+enum class ExpenseCategory(
+    val displayName: String,
+    val kannadaName: String,
+    val colorHex: String,
+    val emoji: String
+) {
+    FODDER("Fodder", "ಮೇವು", "#FF6B35", "🌾"),
+    MEDICAL("Medical", "ವೈದ್ಯಕೀಯ", "#E63946", "💊"),
+    LABOR("Labor", "ಕಾರ್ಮಿಕ", "#457B9D", "👷")
+}
+```
+
+#### Cow.kt
+```kotlin
+package com.dairyfarm.profittracker.data.entities
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "cow_table")
+data class Cow(
+    @PrimaryKey
+    val cowId: String,
+    val userId: Int,
+    val name: String,
+    val breed: String = "",
+    val dateAdded: Long = System.currentTimeMillis(),
+    val isActive: Boolean = true
+)
+```
+
+### 3.2 All DAO Interfaces
+
+#### UserDao.kt
+```kotlin
+package com.dairyfarm.profittracker.data.dao
+
+import androidx.room.*
+import com.dairyfarm.profittracker.data.entities.User
+
+@Dao
+interface UserDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertUser(user: User): Long
+
+    @Update
+    suspend fun updateUser(user: User)
+
+    @Query("SELECT * FROM user_table WHERE phoneNumber = :phone LIMIT 1")
+    suspend fun getUserByPhone(phone: String): User?
+
+    @Query("SELECT * FROM user_table WHERE id = :userId LIMIT 1")
+    suspend fun getUserById(userId: Int): User?
+
+    @Query("SELECT COUNT(*) FROM user_table WHERE phoneNumber = :phone")
+    suspend fun isPhoneRegistered(phone: String): Int
+
+    @Query("UPDATE user_table SET lastLoginAt = :timestamp WHERE id = :userId")
+    suspend fun updateLastLogin(userId: Int, timestamp: Long)
+
+    @Query("UPDATE user_table SET preferredLanguage = :lang WHERE id = :userId")
+    suspend fun updateLanguage(userId: Int, lang: String)
+}
+```
+
+#### IncomeDao.kt
+```kotlin
+package com.dairyfarm.profittracker.data.dao
+
+import androidx.lifecycle.LiveData
+import androidx.room.*
+import com.dairyfarm.profittracker.data.entities.Income
+
+@Dao
+interface IncomeDao {
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertIncome(income: Income)
+
+    @Delete
+    suspend fun deleteIncome(income: Income)
+
+    // All income for a user in date range
+    @Query("""
+        SELECT * FROM income_table 
+        WHERE userId = :userId 
+        AND date BETWEEN :start AND :end 
+        ORDER BY date DESC
+    """)
+    fun getIncomeByRange(
+        userId: Int,
+        start: Long,
+        end: Long
+    ): LiveData<List<Income>>
+
+    // Total income amount
+    @Query("""
+        SELECT COALESCE(SUM(totalAmount), 0.0)
+        FROM income_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+    """)
+    fun getTotalIncome(userId: Int, start: Long, end: Long): LiveData<Double>
+
+    // Total liters produced
+    @Query("""
+        SELECT COALESCE(SUM(litersProduced), 0.0)
+        FROM income_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+    """)
+    fun getTotalLiters(userId: Int, start: Long, end: Long): LiveData<Double>
+
+    // Per-cow income aggregation
+    @Query("""
+        SELECT cowId,
+               SUM(totalAmount)    AS totalIncome,
+               SUM(litersProduced) AS totalLiters,
+               AVG(fatPercentage)  AS avgFat
+        FROM income_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+        GROUP BY cowId
+        ORDER BY totalIncome DESC
+    """)
+    fun getCowIncomeData(
+        userId: Int,
+        start: Long,
+        end: Long
+    ): LiveData<List<CowIncomeData>>
+
+    // For PDF report - non-LiveData suspend version
+    @Query("""
+        SELECT * FROM income_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+        ORDER BY date DESC
+    """)
+    suspend fun getIncomeForReport(userId: Int, start: Long, end: Long): List<Income>
+}
+
+// Data class for aggregated cow results
+data class CowIncomeData(
+    val cowId: String,
+    val totalIncome: Double,
+    val totalLiters: Double,
+    val avgFat: Double
+)
+```
+
+#### ExpenseDao.kt
+```kotlin
+package com.dairyfarm.profittracker.data.dao
+
+import androidx.lifecycle.LiveData
+import androidx.room.*
+import com.dairyfarm.profittracker.data.entities.Expense
+import com.dairyfarm.profittracker.data.entities.ExpenseCategory
+
+@Dao
+interface ExpenseDao {
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertExpense(expense: Expense)
+
+    @Delete
+    suspend fun deleteExpense(expense: Expense)
+
+    // Total expenses for date range
+    @Query("""
+        SELECT COALESCE(SUM(amount), 0.0)
+        FROM expense_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+    """)
+    fun getTotalExpenses(userId: Int, start: Long, end: Long): LiveData<Double>
+
+    // Expenses grouped by category (for pie chart)
+    @Query("""
+        SELECT category, COALESCE(SUM(amount), 0.0) AS totalAmount
+        FROM expense_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+        GROUP BY category
+    """)
+    fun getExpensesByCategory(
+        userId: Int,
+        start: Long,
+        end: Long
+    ): LiveData<List<CategoryTotal>>
+
+    // All expenses in range
+    @Query("""
+        SELECT * FROM expense_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+        ORDER BY date DESC
+    """)
+    fun getExpensesByRange(
+        userId: Int,
+        start: Long,
+        end: Long
+    ): LiveData<List<Expense>>
+
+    // For PDF report
+    @Query("""
+        SELECT * FROM expense_table
+        WHERE userId = :userId AND date BETWEEN :start AND :end
+        ORDER BY date DESC
+    """)
+    suspend fun getExpensesForReport(
+        userId: Int,
+        start: Long,
+        end: Long
+    ): List<Expense>
+
+    // Category total for a specific category
+    @Query("""
+        SELECT COALESCE(SUM(amount), 0.0)
+        FROM expense_table
+        WHERE userId = :userId
+        AND category = :category
+        AND date BETWEEN :start AND :end
+    """)
+    suspend fun getCategoryTotal(
+        userId: Int,
+        category: ExpenseCategory,
+        start: Long,
+        end: Long
+    ): Double
+}
+
+data class CategoryTotal(
+    val category: ExpenseCategory,
+    val totalAmount: Double
+)
+```
+
+### 3.3 AppDatabase.kt
+```kotlin
+package com.dairyfarm.profittracker.data.database
+
+import android.content.Context
+import androidx.room.*
+import com.dairyfarm.profittracker.data.dao.*
+import com.dairyfarm.profittracker.data.entities.*
+import com.dairyfarm.profittracker.utils.Converters
+
+@Database(
+    entities = [User::class, Income::class, Expense::class, Cow::class],
+    version = 1,
+    exportSchema = false
+)
+@TypeConverters(Converters::class)
+abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun userDao(): UserDao
+    abstract fun incomeDao(): IncomeDao
+    abstract fun expenseDao(): ExpenseDao
+    abstract fun cowDao(): CowDao
+
+    companion object {
+        @Volatile private var INSTANCE: AppDatabase? = null
+
+        fun getDatabase(context: Context): AppDatabase =
+            INSTANCE ?: synchronized(this) {
+                Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "dairy_farm_db"
+                )
+                .fallbackToDestructiveMigration()
+                .build()
+                .also { INSTANCE = it }
+            }
+    }
+}
+```
+
+### 3.4 Converters.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import androidx.room.TypeConverter
+import com.dairyfarm.profittracker.data.entities.ExpenseCategory
+
+class Converters {
+    @TypeConverter
+    fun categoryToString(c: ExpenseCategory): String = c.name
+
+    @TypeConverter
+    fun stringToCategory(s: String): ExpenseCategory = ExpenseCategory.valueOf(s)
+}
+```
+
+---
+
+## PART 4: UTILITY CLASSES
+
+### 4.1 SessionManager.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import android.content.Context
+import android.content.SharedPreferences
+
+class SessionManager(context: Context) {
+
+    private val prefs: SharedPreferences = context.getSharedPreferences(
+        PREF_FILE, Context.MODE_PRIVATE
+    )
+
+    companion object {
+        private const val PREF_FILE   = "dairy_session"
+        private const val KEY_USER_ID = "user_id"
+        private const val KEY_NAME    = "farmer_name"
+        private const val KEY_FARM    = "farm_name"
+        private const val KEY_PHONE   = "phone"
+        private const val KEY_LOGGED  = "is_logged_in"
+        private const val KEY_GUEST   = "is_guest"
+        private const val KEY_LANG    = "language"
+
+        const val LANG_EN = "en"
+        const val LANG_KN = "kn"
+    }
+
+    fun saveSession(
+        userId: Int,
+        farmerName: String,
+        farmName: String,
+        phone: String,
+        isGuest: Boolean = false
+    ) = prefs.edit().apply {
+        putInt(KEY_USER_ID, userId)
+        putString(KEY_NAME, farmerName)
+        putString(KEY_FARM, farmName)
+        putString(KEY_PHONE, phone)
+        putBoolean(KEY_LOGGED, true)
+        putBoolean(KEY_GUEST, isGuest)
+    }.apply()
+
+    fun logout() = prefs.edit().apply {
+        remove(KEY_USER_ID)
+        remove(KEY_NAME)
+        remove(KEY_FARM)
+        remove(KEY_PHONE)
+        putBoolean(KEY_LOGGED, false)
+        putBoolean(KEY_GUEST, false)
+    }.apply()
+
+    fun isLoggedIn() = prefs.getBoolean(KEY_LOGGED, false)
+    fun isGuest()    = prefs.getBoolean(KEY_GUEST, false)
+    fun getUserId()  = prefs.getInt(KEY_USER_ID, -1)
+    fun getName()    = prefs.getString(KEY_NAME, "") ?: ""
+    fun getFarm()    = prefs.getString(KEY_FARM, "") ?: ""
+    fun getPhone()   = prefs.getString(KEY_PHONE, "") ?: ""
+
+    fun setLanguage(code: String) = prefs.edit().putString(KEY_LANG, code).apply()
+    fun getLanguage() = prefs.getString(KEY_LANG, LANG_EN) ?: LANG_EN
+    fun isKannada()   = getLanguage() == LANG_KN
+}
+```
+
+### 4.2 LanguageHelper.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Build
+import java.util.Locale
+
+object LanguageHelper {
+
+    fun applyLanguage(context: Context, code: String): Context {
+        val locale = Locale(code)
+        Locale.setDefault(locale)
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(locale)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            context.createConfigurationContext(config)
+        } else {
+            @Suppress("DEPRECATION")
+            context.resources.updateConfiguration(
+                config, context.resources.displayMetrics
+            )
+            context
+        }
+    }
+}
+```
+
+### 4.3 PasswordUtils.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import android.util.Base64
+import java.security.MessageDigest
+import java.security.SecureRandom
+
+object PasswordUtils {
+    private const val SALT_LEN = 16
+
+    fun hash(password: String): String {
+        val salt = ByteArray(SALT_LEN)
+            .also { SecureRandom().nextBytes(it) }
+            .let { Base64.encodeToString(it, Base64.NO_WRAP) }
+        val hash = sha256("$password$salt")
+        return "$salt:$hash"
+    }
+
+    fun verify(plain: String, stored: String): Boolean {
+        val (salt, expected) = stored.split(":").takeIf { it.size == 2 }
+            ?: return false
+        return sha256("$plain$salt") == expected
+    }
+
+    private fun sha256(input: String): String =
+        MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+}
+```
+
+### 4.4 DateUtils.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import java.text.SimpleDateFormat
+import java.util.*
+
+object DateUtils {
+
+    fun monthStart(offset: Int = 0): Long = Calendar.getInstance().apply {
+        add(Calendar.MONTH, offset)
+        set(Calendar.DAY_OF_MONTH, 1)
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+
+    fun monthEnd(offset: Int = 0): Long = Calendar.getInstance().apply {
+        add(Calendar.MONTH, offset)
+        set(Calendar.DAY_OF_MONTH, getActualMaximum(Calendar.DAY_OF_MONTH))
+        set(Calendar.HOUR_OF_DAY, 23)
+        set(Calendar.MINUTE, 59)
+        set(Calendar.SECOND, 59)
+    }.timeInMillis
+
+    fun formatDate(timestamp: Long): String =
+        SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(timestamp))
+
+    fun formatMonthYear(timestamp: Long): String =
+        SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(Date(timestamp))
+
+    fun formatDisplay(timestamp: Long): String =
+        SimpleDateFormat("EEE, MMM d, yyyy", Locale.getDefault()).format(Date(timestamp))
+
+    fun todayStart(): Long = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+    }.timeInMillis
+}
+```
+
+### 4.5 CurrencyUtils.kt
+```kotlin
+package com.dairyfarm.profittracker.utils
+
+import java.text.NumberFormat
+import java.util.Locale
+
+object CurrencyUtils {
+    private val formatter = NumberFormat.getCurrencyInstance(Locale("en", "IN"))
+
+    fun format(amount: Double): String = formatter.format(amount)
+
+    fun formatShort(amount: Double): String = when {
+        amount >= 100_000 -> "₹%.1fL".format(amount / 100_000)
+        amount >= 1_000   -> "₹%.1fK".format(amount / 1_000)
+        else              -> "₹%.2f".format(amount)
+    }
+}
+```
+
+---
+
+## PART 5: AUTH SCREENS
+
+### 5.1 fragment_splash.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/profit_green">
+
+    <!-- Decorative top-right circle -->
+    <View
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:background="@drawable/shape_circle"
+        android:alpha="0.12"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="-60dp"
+        android:layout_marginEnd="-60dp"/>
+
+    <!-- Center branding group -->
+    <LinearLayout
+        android:id="@+id/layoutCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🐄"
+            android:textSize="80sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splash_tagline"
+            android:textColor="#CCFFFFFF"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginTop="8dp"/>
+    </LinearLayout>
+
+    <!-- Bottom loading section -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginBottom="48dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ProgressBar
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:indeterminateTint="@android:color/white"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splash_loading"
+            android:textColor="#99FFFFFF"
+            android:textSize="13sp"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/tvVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splash_version"
+            android:textColor="#66FFFFFF"
+            android:textSize="11sp"
+            android:layout_marginTop="20dp"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+### 5.2 SplashFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.auth
+
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.databinding.FragmentSplashBinding
+import com.dairyfarm.profittracker.utils.SessionManager
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+class SplashFragment : Fragment() {
+
+    private var _b: FragmentSplashBinding? = null
+    private val b get() = _b!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentSplashBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Fade-in animation
+        b.layoutCenter.alpha = 0f
+        b.layoutCenter.animate().alpha(1f).setDuration(700).start()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(2500L)
+            val session = SessionManager(requireContext())
+            val dest = if (session.isLoggedIn())
+                R.id.action_splash_to_dashboard
+            else
+                R.id.action_splash_to_login
+            findNavController().navigate(dest)
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 5.3 fragment_login.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ── GREEN HEADER ─────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:orientation="vertical"
+            android:gravity="bottom|start"
+            android:background="@color/profit_green"
+            android:padding="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🐄"
+                android:textSize="44sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_title"
+                android:textColor="@android:color/white"
+                android:textSize="28sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_subtitle"
+                android:textColor="#CCFFFFFF"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- ── LANGUAGE CHIP (floats over header) ── -->
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipLanguage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_choose_language"
+            android:textSize="12sp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="-20dp"
+            app:chipIcon="@drawable/ic_language"
+            app:chipBackgroundColor="@android:color/white"
+            app:chipElevation="4dp"
+            app:chipCornerRadius="20dp"
+            style="@style/Widget.Material3.Chip.Assist"/>
+
+        <!-- ── FORM CARD ──────────────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
+            app:cardElevation="@dimen/elevation_mid"
+            app:cardCornerRadius="@dimen/corner_xl"
+            app:cardBackgroundColor="@color/card_white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <!-- Phone Field -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_phone_number"
+                    app:startIconDrawable="@drawable/ic_phone"
+                    app:startIconTint="@color/profit_green"
+                    style="@style/DairyInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPhone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLength="10"
+                        android:paddingVertical="16dp"
+                        android:imeOptions="actionNext"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Spacer -->
+                <Space android:layout_width="match_parent" android:layout_height="14dp"/>
+
+                <!-- Password Field -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_password"
+                    app:startIconDrawable="@drawable/ic_lock"
+                    app:startIconTint="@color/profit_green"
+                    app:endIconMode="password_toggle"
+                    style="@style/DairyInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:paddingVertical="16dp"
+                        android:imeOptions="actionDone"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Forgot Password -->
+                <TextView
+                    android:id="@+id/tvForgot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@string/btn_forgot_password"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="13sp"
+                    android:padding="6dp"
+                    android:layout_marginTop="4dp"/>
+
+                <!-- Login Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:text="@string/btn_login"
+                    android:layout_marginTop="12dp"
+                    style="@style/DairyButton.Primary"/>
+
+                <!-- Loading State -->
+                <LinearLayout
+                    android:id="@+id/layoutLoading"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_button_green_rounded"
+                    android:layout_marginTop="12dp">
+
+                    <ProgressBar
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:indeterminateTint="@android:color/white"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_login_loading"
+                        android:textColor="@android:color/white"
+                        android:textSize="15sp"
+                        android:layout_marginStart="12dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── OR DIVIDER ─────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginHorizontal="28dp"
+            android:layout_marginTop="20dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/divider_color"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_or_divider"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginHorizontal="14dp"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/divider_color"/>
+        </LinearLayout>
+
+        <!-- ── GUEST LOGIN BUTTON ─────────────────── -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuest"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_md"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="14dp"
+            android:text="@string/btn_guest_login"
+            style="@style/DairyButton.Outlined"
+            app:icon="@drawable/ic_person"/>
+
+        <!-- ── REGISTER LINK ──────────────────────── -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="36dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_no_account"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"/>
+
+            <TextView
+                android:id="@+id/tvRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_register"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/profit_green"
+                android:paddingStart="6dp"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+```
+
+### 5.4 LoginFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.auth
+
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.databinding.FragmentLoginBinding
+import com.dairyfarm.profittracker.utils.SessionManager
+
+class LoginFragment : Fragment() {
+
+    private var _b: FragmentLoginBinding? = null
+    private val b get() = _b!!
+
+    private lateinit var session: SessionManager
+
+    private val vm: AuthViewModel by viewModels {
+        AuthViewModel.Factory(AppDatabase.getDatabase(requireContext()))
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentLoginBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        session = SessionManager(requireContext())
+        setupClicks()
+        observeViewModel()
+    }
+
+    private fun setupClicks() {
+
+        // ── LOGIN ──────────────────────────────────
+        b.btnLogin.setOnClickListener {
+            clearErrors()
+            val phone = b.etPhone.text.toString().trim()
+            val pass  = b.etPassword.text.toString()
+            if (validate(phone, pass)) {
+                setLoading(true)
+                vm.login(phone, pass)
+            }
+        }
+
+        // ── REGISTER LINK ──────────────────────────
+        b.tvRegister.setOnClickListener {
+            findNavController().navigate(R.id.action_login_to_register)
+        }
+
+        // ── GUEST ──────────────────────────────────
+        b.btnGuest.setOnClickListener {
+            val isKn = session.isKannada()
+            session.saveSession(
+                userId     = -1,
+                farmerName = if (isKn) "ಅತಿಥಿ ರೈತ" else "Guest Farmer",
+                farmName   = if (isKn) "ನನ್ನ ಫಾರ್ಮ್" else "My Farm",
+                phone      = "guest",
+                isGuest    = true
+            )
+            goToDashboard()
+        }
+
+        // ── LANGUAGE TOGGLE ────────────────────────
+        b.chipLanguage.setOnClickListener { showLanguageDialog() }
+
+        // ── FORGOT PASSWORD ────────────────────────
+        b.tvForgot.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.btn_forgot_password))
+                .setMessage(
+                    if (session.isKannada())
+                        "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದರೆ, ಅದೇ ನಂಬರ್‌ನಿಂದ ಮರು-ನೋಂದಾಯಿಸಿ."
+                    else
+                        "If you forgot your password, please register again with the same phone number."
+                )
+                .setPositiveButton(getString(R.string.btn_ok), null)
+                .show()
+        }
+    }
+
+    private fun validate(phone: String, pass: String): Boolean {
+        var ok = true
+        if (phone.isEmpty()) {
+            b.tilPhone.error = getString(R.string.error_phone_empty); ok = false
+        } else if (phone.length != 10 || !phone.all { it.isDigit() }) {
+            b.tilPhone.error = getString(R.string.error_phone_invalid); ok = false
+        }
+        if (pass.isEmpty()) {
+            b.tilPassword.error = getString(R.string.error_password_empty); ok = false
+        } else if (pass.length < 6) {
+            b.tilPassword.error = getString(R.string.error_password_short); ok = false
+        }
+        return ok
+    }
+
+    private fun clearErrors() {
+        b.tilPhone.error    = null
+        b.tilPassword.error = null
+    }
+
+    private fun observeViewModel() {
+        vm.loginResult.observe(viewLifecycleOwner) { result ->
+            setLoading(false)
+            when (result) {
+                is AuthViewModel.AuthResult.Success -> {
+                    session.saveSession(
+                        userId     = result.user.id,
+                        farmerName = result.user.farmerName,
+                        farmName   = result.user.farmName,
+                        phone      = result.user.phoneNumber
+                    )
+                    session.setLanguage(result.user.preferredLanguage)
+                    goToDashboard()
+                }
+                is AuthViewModel.AuthResult.UserNotFound -> {
+                    Snackbar.make(b.root, getString(R.string.error_user_not_found),
+                        Snackbar.LENGTH_LONG)
+                        .setAction(getString(R.string.btn_register)) {
+                            findNavController().navigate(R.id.action_login_to_register)
+                        }.show()
+                }
+                is AuthViewModel.AuthResult.Error -> {
+                    Snackbar.make(b.root, result.message, Snackbar.LENGTH_LONG).show()
+                }
+                else -> { /* no-op */ }
+            }
+        }
+    }
+
+    private fun showLanguageDialog() {
+        val options = arrayOf(
+            getString(R.string.language_english),
+            getString(R.string.language_kannada)
+        )
+        val current = if (session.isKannada()) 1 else 0
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("🌐 ${getString(R.string.label_choose_language)}")
+            .setSingleChoiceItems(options, current) { dialog, which ->
+                val code = if (which == 1) SessionManager.LANG_KN else SessionManager.LANG_EN
+                session.setLanguage(code)
+                dialog.dismiss()
+                Snackbar.make(b.root, getString(R.string.language_changed),
+                    Snackbar.LENGTH_SHORT).show()
+                b.root.postDelayed({ requireActivity().recreate() }, 700)
+            }
+            .show()
+    }
+
+    private fun setLoading(loading: Boolean) {
+        b.btnLogin.visibility    = if (loading) View.GONE else View.VISIBLE
+        b.layoutLoading.visibility = if (loading) View.VISIBLE else View.GONE
+    }
+
+    private fun goToDashboard() =
+        findNavController().navigate(R.id.action_login_to_dashboard)
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 5.5 AuthViewModel.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.auth
+
+import androidx.lifecycle.*
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.data.entities.User
+import com.dairyfarm.profittracker.utils.PasswordUtils
+import kotlinx.coroutines.launch
+
+class AuthViewModel(private val db: AppDatabase) : ViewModel() {
+
+    sealed class AuthResult {
+        data class Success(val user: User) : AuthResult()
+        data class Error(val message: String) : AuthResult()
+        object UserNotFound : AuthResult()
+        object PhoneExists  : AuthResult()
+    }
+
+    private val _loginResult = MutableLiveData<AuthResult>()
+    val loginResult: LiveData<AuthResult> = _loginResult
+
+    private val _registerResult = MutableLiveData<AuthResult>()
+    val registerResult: LiveData<AuthResult> = _registerResult
+
+    // ── LOGIN ──────────────────────────────────
+    fun login(phone: String, password: String) = viewModelScope.launch {
+        try {
+            val user = db.userDao().getUserByPhone(phone)
+            when {
+                user == null ->
+                    _loginResult.postValue(AuthResult.UserNotFound)
+                !PasswordUtils.verify(password, user.passwordHash) ->
+                    _loginResult.postValue(
+                        AuthResult.Error("Invalid mobile number or password")
+                    )
+                else -> {
+                    db.userDao().updateLastLogin(user.id, System.currentTimeMillis())
+                    _loginResult.postValue(AuthResult.Success(user))
+                }
+            }
+        } catch (e: Exception) {
+            _loginResult.postValue(AuthResult.Error(e.message ?: "Login failed"))
+        }
+    }
+
+    // ── REGISTER ───────────────────────────────
+    fun register(user: User) = viewModelScope.launch {
+        try {
+            if (db.userDao().isPhoneRegistered(user.phoneNumber) > 0) {
+                _registerResult.postValue(AuthResult.PhoneExists)
+                return@launch
+            }
+            val id = db.userDao().insertUser(user)
+            _registerResult.postValue(AuthResult.Success(user.copy(id = id.toInt())))
+        } catch (e: Exception) {
+            _registerResult.postValue(AuthResult.Error(e.message ?: "Registration failed"))
+        }
+    }
+
+    class Factory(private val db: AppDatabase) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            AuthViewModel(db) as T
+    }
+}
+```
+
+---
+
+## PART 6: MAIN APP SCREENS
+
+### 6.1 Screen 1 — Dashboard
+
+#### fragment_dashboard.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/screen_padding"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ── GREETING HEADER ──────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Good Morning,"
+                        android:textSize="13sp"
+                        android:textColor="@color/text_secondary"/>
+
+                    <TextView
+                        android:id="@+id/tvFarmerName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Farmer Name"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"/>
+                </LinearLayout>
+
+                <!-- Logout icon -->
+                <ImageButton
+                    android:id="@+id/btnLogout"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_logout"
+                    android:tint="@color/text_secondary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Logout"/>
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════ -->
+            <!--  FINANCIAL HEALTH CARD            -->
+            <!-- ══════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFinancialHealth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardElevation="6dp"
+                app:cardCornerRadius="@dimen/corner_xl"
+                app:cardBackgroundColor="@color/profit_green">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <!-- Status Label -->
+                    <TextView
+                        android:id="@+id/tvHealthLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_financial_health"
+                        android:textColor="@color/text_white_70"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.08"/>
+
+                    <!-- Profit Amount + Trend Arrow Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="6dp">
+
+                        <TextView
+                            android:id="@+id/tvNetProfit"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="₹0.00"
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/text_hero"
+                            android:textStyle="bold"/>
+
+                        <ImageView
+                            android:id="@+id/ivTrend"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_trending_up"
+                            android:tint="@android:color/white"/>
+                    </LinearLayout>
+
+                    <!-- Horizontal divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#33FFFFFF"
+                        android:layout_marginVertical="14dp"/>
+
+                    <!-- Metrics Row: Per Liter | Total Liters | Total Income -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Profit per Liter -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_profit_per_liter"
+                                android:textColor="@color/text_white_70"
+                                android:textSize="10sp"/>
+                            <TextView
+                                android:id="@+id/tvProfitPerLiter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="₹0.00"
+                                android:textColor="@android:color/white"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <!-- Separator -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#33FFFFFF"
+                            android:layout_marginHorizontal="12dp"/>
+
+                        <!-- Total Liters -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_total_liters"
+                                android:textColor="@color/text_white_70"
+                                android:textSize="10sp"/>
+                            <TextView
+                                android:id="@+id/tvTotalLiters"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 L"
+                                android:textColor="@android:color/white"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <!-- Separator -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#33FFFFFF"
+                            android:layout_marginHorizontal="12dp"/>
+
+                        <!-- Total Income -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_total_income_dash"
+                                android:textColor="@color/text_white_70"
+                                android:textSize="10sp"/>
+                            <TextView
+                                android:id="@+id/tvTotalIncome"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="₹0"
+                                android:textColor="@android:color/white"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ══════════════════════════════════ -->
+            <!--  PIE CHART CARD                   -->
+            <!-- ══════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardElevation="@dimen/elevation_low"
+                app:cardCornerRadius="@dimen/corner_lg"
+                app:cardBackgroundColor="@color/card_white">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <!-- Card Header Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_where_money_goes"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"/>
+
+                        <TextView
+                            android:id="@+id/tvViewDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_view_details"
+                            android:textColor="@color/primary_blue"
+                            android:textSize="12sp"
+                            android:padding="4dp"/>
+                    </LinearLayout>
+
+                    <!-- MPAndroidChart Pie Chart -->
+                    <com.github.mikephil.charting.charts.PieChart
+                        android:id="@+id/pieChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/chart_height"
+                        android:layout_marginTop="8dp"/>
+
+                    <!-- Custom Legend Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginTop="8dp">
+
+                        <!-- Fodder -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="10dp">
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:background="@drawable/shape_circle_fodder"/>
+                            <TextView
+                                android:id="@+id/tvLegendFodder"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/category_fodder"
+                                android:textSize="11sp"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginStart="5dp"/>
+                        </LinearLayout>
+
+                        <!-- Medical -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="10dp">
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:background="@drawable/shape_circle_medical"/>
+                            <TextView
+                                android:id="@+id/tvLegendMedical"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/category_medical"
+                                android:textSize="11sp"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginStart="5dp"/>
+                        </LinearLayout>
+
+                        <!-- Labor -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="10dp">
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:background="@drawable/shape_circle_labor"/>
+                            <TextView
+                                android:id="@+id/tvLegendLabor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/category_labor"
+                                android:textSize="11sp"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginStart="5dp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- No data state -->
+                    <TextView
+                        android:id="@+id/tvNoData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_no_data"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:visibility="gone"
+                        android:padding="24dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ══════════════════════════════════ -->
+            <!--  ACTION BUTTONS ROW               -->
+            <!-- ══════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddIncome"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/btn_add_income"
+                    android:textSize="14sp"
+                    app:backgroundTint="@color/profit_green"
+                    app:cornerRadius="@dimen/corner_md"
+                    app:icon="@drawable/ic_add"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddExpense"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/btn_add_expense"
+                    android:textSize="14sp"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/loss_red"
+                    android:textColor="@color/loss_red"
+                    app:iconTint="@color/loss_red"
+                    app:cornerRadius="@dimen/corner_md"
+                    app:icon="@drawable/ic_remove"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+```
+
+#### DashboardViewModel.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.dashboard
+
+import androidx.lifecycle.*
+import com.dairyfarm.profittracker.data.dao.CategoryTotal
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.utils.DateUtils
+import kotlinx.coroutines.launch
+
+class DashboardViewModel(
+    private val db: AppDatabase,
+    private val userId: Int
+) : ViewModel() {
+
+    private val start = DateUtils.monthStart()
+    private val end   = DateUtils.monthEnd()
+
+    // ── RAW STREAMS ────────────────────────────
+    val totalIncome: LiveData<Double> =
+        db.incomeDao().getTotalIncome(userId, start, end)
+
+    val totalExpenses: LiveData<Double> =
+        db.expenseDao().getTotalExpenses(userId, start, end)
+
+    val totalLiters: LiveData<Double> =
+        db.incomeDao().getTotalLiters(userId, start, end)
+
+    val expensesByCategory: LiveData<List<CategoryTotal>> =
+        db.expenseDao().getExpensesByCategory(userId, start, end)
+
+    // ── COMPUTED: NET PROFIT ───────────────────
+    val netProfit: MediatorLiveData<Double> = MediatorLiveData<Double>().apply {
+        var income   = 0.0
+        var expenses = 0.0
+        addSource(totalIncome)   { income   = it ?: 0.0; value = income - expenses }
+        addSource(totalExpenses) { expenses = it ?: 0.0; value = income - expenses }
+    }
+
+    // ── COMPUTED: PROFIT PER LITER ─────────────
+    val profitPerLiter: MediatorLiveData<Double> = MediatorLiveData<Double>().apply {
+        var profit = 0.0
+        var liters = 0.0
+        addSource(netProfit)   { profit = it ?: 0.0; value = if (liters > 0) profit/liters else 0.0 }
+        addSource(totalLiters) { liters = it ?: 0.0; value = if (liters > 0) profit/liters else 0.0 }
+    }
+
+    class Factory(
+        private val db: AppDatabase,
+        private val userId: Int
+    ) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            DashboardViewModel(db, userId) as T
+    }
+}
+```
+
+#### DashboardFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.dashboard
+
+import android.graphics.Color
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.github.mikephil.charting.data.*
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.data.entities.ExpenseCategory
+import com.dairyfarm.profittracker.databinding.FragmentDashboardBinding
+import com.dairyfarm.profittracker.utils.CurrencyUtils
+import com.dairyfarm.profittracker.utils.SessionManager
+import java.util.Calendar
+
+class DashboardFragment : Fragment() {
+
+    private var _b: FragmentDashboardBinding? = null
+    private val b get() = _b!!
+    private lateinit var session: SessionManager
+
+    private val vm: DashboardViewModel by viewModels {
+        DashboardViewModel.Factory(
+            AppDatabase.getDatabase(requireContext()),
+            SessionManager(requireContext()).getUserId()
+        )
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentDashboardBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        session = SessionManager(requireContext())
+
+        setGreeting()
+        setupPieChart()
+        observeData()
+        setupClicks()
+    }
+
+    private fun setGreeting() {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        b.tvGreeting.text = if (hour < 17)
+            getString(R.string.label_good_morning)
+        else
+            getString(R.string.label_good_evening)
+        b.tvFarmerName.text = session.getName()
+    }
+
+    private fun setupPieChart() = b.pieChart.apply {
+        description.isEnabled = false
+        isDrawHoleEnabled      = true
+        holeRadius             = 42f
+        setHoleColor(Color.WHITE)
+        transparentCircleRadius = 46f
+        legend.isEnabled        = false
+        setDrawEntryLabels(false)
+        setUsePercentValues(true)
+        setNoDataText(getString(R.string.label_no_data))
+        animateY(900)
+    }
+
+    private fun observeData() {
+
+        // Net Profit → update card colour + amount
+        vm.netProfit.observe(viewLifecycleOwner) { profit ->
+            val isProfit = profit >= 0
+            b.cardFinancialHealth.setCardBackgroundColor(
+                Color.parseColor(if (isProfit) "#2D6A4F" else "#C1121F")
+            )
+            b.tvNetProfit.text = CurrencyUtils.format(kotlin.math.abs(profit))
+            b.tvHealthLabel.text = getString(
+                if (isProfit) R.string.label_profit else R.string.label_loss
+            )
+            b.ivTrend.setImageResource(
+                if (isProfit) R.drawable.ic_trending_up else R.drawable.ic_trending_down
+            )
+        }
+
+        vm.profitPerLiter.observe(viewLifecycleOwner) { ppl ->
+            b.tvProfitPerLiter.text = CurrencyUtils.format(ppl)
+        }
+
+        vm.totalLiters.observe(viewLifecycleOwner) { liters ->
+            b.tvTotalLiters.text = "%.1f L".format(liters)
+        }
+
+        vm.totalIncome.observe(viewLifecycleOwner) { income ->
+            b.tvTotalIncome.text = CurrencyUtils.formatShort(income)
+        }
+
+        vm.expensesByCategory.observe(viewLifecycleOwner) { categories ->
+            if (categories.isEmpty()) {
+                b.pieChart.visibility = View.GONE
+                b.tvNoData.visibility = View.VISIBLE
+            } else {
+                b.pieChart.visibility = View.VISIBLE
+                b.tvNoData.visibility = View.GONE
+                updatePieChart(categories)
+            }
+        }
+    }
+
+    private fun updatePieChart(
+        data: List<com.dairyfarm.profittracker.data.dao.CategoryTotal>
+    ) {
+        val entries = data.map { PieEntry(it.totalAmount.toFloat(), it.category.displayName) }
+        val colors  = data.map { Color.parseColor(it.category.colorHex) }
+
+        val dataSet = PieDataSet(entries, "").apply {
+            this.colors     = colors
+            valueTextColor  = Color.WHITE
+            valueTextSize   = 12f
+            sliceSpace      = 3f
+        }
+        b.pieChart.data = PieData(dataSet)
+        b.pieChart.invalidate()
+    }
+
+    private fun setupClicks() {
+        b.btnAddIncome.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboard_to_addIncome)
+        }
+        b.btnAddExpense.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboard_to_addExpense)
+        }
+        b.tvViewDetails.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboard_to_cowAnalysis)
+        }
+        b.btnLogout.setOnClickListener { confirmLogout() }
+    }
+
+    private fun confirmLogout() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.btn_logout))
+            .setMessage(getString(R.string.logout_confirm))
+            .setPositiveButton(getString(R.string.btn_yes)) { _, _ ->
+                session.logout()
+                findNavController().navigate(R.id.action_dashboard_to_login)
+            }
+            .setNegativeButton(getString(R.string.btn_cancel), null)
+            .show()
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 6.2 Screen 2 — Add Income (Milk Slip)
+
+#### AddIncomeFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.income
+
+import android.app.DatePickerDialog
+import android.os.Bundle
+import android.text.*
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.data.entities.Income
+import com.dairyfarm.profittracker.databinding.FragmentAddIncomeBinding
+import com.dairyfarm.profittracker.utils.*
+import kotlinx.coroutines.launch
+import java.util.Calendar
+
+class AddIncomeFragment : Fragment() {
+
+    private var _b: FragmentAddIncomeBinding? = null
+    private val b get() = _b!!
+
+    private var selectedDate = Calendar.getInstance()
+    private val BASE_RATE    = 25.0   // ₹ per liter base
+    private val FAT_PREMIUM  = 1.5    // ₹ per fat % above 3.5
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentAddIncomeBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setupToolbar()
+        setupDateChip()
+        setupCowDropdown()
+        setupLivePreview()
+        setupSaveButton()
+    }
+
+    private fun setupToolbar() =
+        b.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+
+    private fun setupDateChip() {
+        updateChipText()
+        b.chipDate.setOnClickListener {
+            DatePickerDialog(
+                requireContext(),
+                { _, y, m, d ->
+                    selectedDate.set(y, m, d)
+                    updateChipText()
+                },
+                selectedDate.get(Calendar.YEAR),
+                selectedDate.get(Calendar.MONTH),
+                selectedDate.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
+    }
+
+    private fun updateChipText() {
+        b.chipDate.text = DateUtils.formatDisplay(selectedDate.timeInMillis)
+    }
+
+    private fun setupCowDropdown() {
+        // In production: load from CowDao
+        val cows = listOf("COW-001 — Lakshmi", "COW-002 — Ganga", "COW-003 — Nandini")
+        val adapter = android.widget.ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_dropdown_item_1line,
+            cows
+        )
+        b.spinnerCow.setAdapter(adapter)
+    }
+
+    private fun setupLivePreview() {
+        val watcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b2: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) { recalculate() }
+        }
+        b.etLiters.addTextChangedListener(watcher)
+        b.etFat.addTextChangedListener(watcher)
+    }
+
+    private fun recalculate() {
+        val liters = b.etLiters.text.toString().toDoubleOrNull() ?: 0.0
+        val fat    = b.etFat.text.toString().toDoubleOrNull() ?: 0.0
+        val price  = (BASE_RATE + (fat - 3.5) * FAT_PREMIUM).coerceAtLeast(BASE_RATE)
+        val total  = liters * price
+        b.tvEstimate.text = CurrencyUtils.format(total)
+    }
+
+    private fun setupSaveButton() {
+        b.btnSave.setOnClickListener {
+            if (!validate()) return@setOnClickListener
+            saveRecord()
+        }
+    }
+
+    private fun validate(): Boolean {
+        var ok = true
+        if (b.spinnerCow.text.isNullOrBlank()) {
+            Snackbar.make(b.root, getString(R.string.error_select_cow),
+                Snackbar.LENGTH_SHORT).show()
+            return false
+        }
+        val liters = b.etLiters.text.toString().toDoubleOrNull()
+        if (liters == null || liters <= 0) {
+            b.tilLiters.error = getString(R.string.error_enter_liters); ok = false
+        }
+        if (b.etFat.text.isNullOrBlank()) {
+            b.tilFat.error = getString(R.string.error_enter_fat); ok = false
+        }
+        return ok
+    }
+
+    private fun saveRecord() {
+        val session = SessionManager(requireContext())
+        val liters  = b.etLiters.text.toString().toDouble()
+        val fat     = b.etFat.text.toString().toDouble()
+        val price   = (BASE_RATE + (fat - 3.5) * FAT_PREMIUM).coerceAtLeast(BASE_RATE)
+
+        val income = Income(
+            userId          = session.getUserId(),
+            cowId           = b.spinnerCow.text.toString().substringBefore(" —").trim(),
+            litersProduced  = liters,
+            fatPercentage   = fat,
+            pricePerLiter   = price,
+            totalAmount     = liters * price,
+            date            = selectedDate.timeInMillis,
+            note            = b.etNote.text.toString()
+        )
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            AppDatabase.getDatabase(requireContext()).incomeDao().insertIncome(income)
+            b.btnSave.text = getString(R.string.btn_saved_success)
+            b.btnSave.isEnabled = false
+            b.root.postDelayed({
+                Snackbar.make(b.root, getString(R.string.income_saved_success),
+                    Snackbar.LENGTH_SHORT).show()
+                findNavController().navigateUp()
+            }, 700)
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 6.3 Screen 3 — Add Expense
+
+#### AddExpenseFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.expense
+
+import android.graphics.Color
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.data.entities.Expense
+import com.dairyfarm.profittracker.data.entities.ExpenseCategory
+import com.dairyfarm.profittracker.databinding.FragmentAddExpenseBinding
+import com.dairyfarm.profittracker.utils.SessionManager
+import kotlinx.coroutines.launch
+import java.util.Calendar
+
+class AddExpenseFragment : Fragment() {
+
+    private var _b: FragmentAddExpenseBinding? = null
+    private val b get() = _b!!
+    private var selectedCategory: ExpenseCategory? = null
+    private val selectedDate = Calendar.getInstance()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentAddExpenseBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        b.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        setupCategoryButtons()
+        setupSaveButton()
+    }
+
+    private fun setupCategoryButtons() {
+        b.btnFodder.setOnClickListener  { selectCategory(ExpenseCategory.FODDER) }
+        b.btnMedical.setOnClickListener { selectCategory(ExpenseCategory.MEDICAL) }
+        b.btnLabor.setOnClickListener   { selectCategory(ExpenseCategory.LABOR) }
+    }
+
+    private fun selectCategory(cat: ExpenseCategory) {
+        selectedCategory = cat
+
+        // Reset all buttons
+        listOf(b.btnFodder, b.btnMedical, b.btnLabor).forEach {
+            it.elevation = 2f; it.scaleX = 1f; it.scaleY = 1f
+        }
+
+        // Highlight selected
+        val selected = when (cat) {
+            ExpenseCategory.FODDER  -> b.btnFodder
+            ExpenseCategory.MEDICAL -> b.btnMedical
+            ExpenseCategory.LABOR   -> b.btnLabor
+        }
+        selected.elevation = 10f
+        selected.animate().scaleX(1.06f).scaleY(1.06f).setDuration(150).start()
+
+        // Update input section
+        b.tvCategoryLabel.text = getString(
+            when (cat) {
+                ExpenseCategory.FODDER  -> R.string.label_fodder_expense
+                ExpenseCategory.MEDICAL -> R.string.label_medical_expense
+                ExpenseCategory.LABOR   -> R.string.label_labor_expense
+            }
+        )
+        b.viewCatColor.setBackgroundColor(Color.parseColor(cat.colorHex))
+        b.btnSave.backgroundTintList =
+            android.content.res.ColorStateList.valueOf(Color.parseColor(cat.colorHex))
+
+        // Animate card in
+        if (b.cardInput.visibility == View.GONE) {
+            b.cardInput.visibility = View.VISIBLE
+            b.cardInput.alpha = 0f
+            b.cardInput.animate().alpha(1f).setDuration(250).start()
+        }
+        b.btnSave.visibility = View.VISIBLE
+        b.etAmount.requestFocus()
+    }
+
+    private fun setupSaveButton() {
+        b.btnSave.setOnClickListener {
+            val amount = b.etAmount.text.toString().toDoubleOrNull()
+            if (amount == null || amount <= 0) {
+                b.tilAmount.error = getString(R.string.error_enter_amount)
+                return@setOnClickListener
+            }
+            saveExpense(amount)
+        }
+    }
+
+    private fun saveExpense(amount: Double) {
+        val session = SessionManager(requireContext())
+        val expense = Expense(
+            userId   = session.getUserId(),
+            category = selectedCategory!!,
+            amount   = amount,
+            note     = b.etNote.text.toString(),
+            date     = selectedDate.timeInMillis
+        )
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            AppDatabase.getDatabase(requireContext()).expenseDao().insertExpense(expense)
+            b.btnSave.text = "✓ ${getString(R.string.btn_saved_success)}"
+            b.btnSave.isEnabled = false
+            b.root.postDelayed({
+                Snackbar.make(b.root, getString(R.string.expense_saved_success),
+                    Snackbar.LENGTH_SHORT).show()
+                findNavController().navigateUp()
+            }, 650)
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 6.4 Screen 4 — Cow Analysis
+
+#### CowAnalysisFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.cowanalysis
+
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.databinding.FragmentCowAnalysisBinding
+import com.dairyfarm.profittracker.utils.SessionManager
+
+class CowAnalysisFragment : Fragment() {
+
+    private var _b: FragmentCowAnalysisBinding? = null
+    private val b get() = _b!!
+
+    private lateinit var adapter: CowAnalysisAdapter
+    private var sortByProfit = true
+
+    private val vm: CowAnalysisViewModel by viewModels {
+        CowAnalysisViewModel.Factory(
+            AppDatabase.getDatabase(requireContext()),
+            SessionManager(requireContext()).getUserId()
+        )
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentCowAnalysisBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        b.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        setupRecyclerView()
+        observeData()
+        setupSortButton()
+    }
+
+    private fun setupRecyclerView() {
+        adapter = CowAnalysisAdapter()
+        b.rvCows.layoutManager = LinearLayoutManager(requireContext())
+        b.rvCows.adapter = adapter
+    }
+
+    private fun observeData() {
+        vm.cowAnalysis.observe(viewLifecycleOwner) { data ->
+            val sorted = if (sortByProfit)
+                data.sortedByDescending { it.totalIncome }
+            else
+                data.sortedByDescending { it.totalLiters }
+            adapter.submitList(sorted)
+        }
+    }
+
+    private fun setupSortButton() {
+        b.btnSort.setOnClickListener {
+            sortByProfit = !sortByProfit
+            b.btnSort.text = getString(
+                if (sortByProfit) R.string.btn_sort_profitable
+                else R.string.btn_sort_liters
+            )
+            vm.cowAnalysis.value?.let { data ->
+                val sorted = if (sortByProfit)
+                    data.sortedByDescending { it.totalIncome }
+                else
+                    data.sortedByDescending { it.totalLiters }
+                adapter.submitList(sorted)
+            }
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+### 6.5 Screen 5 — Monthly Report & PDF
+
+#### MonthlyReportFragment.kt
+```kotlin
+package com.dairyfarm.profittracker.ui.reports
+
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
+import com.dairyfarm.profittracker.R
+import com.dairyfarm.profittracker.data.database.AppDatabase
+import com.dairyfarm.profittracker.data.entities.ExpenseCategory
+import com.dairyfarm.profittracker.databinding.FragmentMonthlyReportBinding
+import com.dairyfarm.profittracker.utils.*
+import kotlinx.coroutines.launch
+
+class MonthlyReportFragment : Fragment() {
+
+    private var _b: FragmentMonthlyReportBinding? = null
+    private val b get() = _b!!
+    private var monthOffset = 0   // 0 = current, -1 = last month
+
+    private lateinit var session: SessionManager
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, state: Bundle?
+    ) = FragmentMonthlyReportBinding.inflate(inflater, container, false)
+        .also { _b = it }.root
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        session = SessionManager(requireContext())
+        b.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        setupMonthToggle()
+        loadReport()
+        setupActionButtons()
+    }
+
+    private fun setupMonthToggle() {
+        b.chipThisMonth.setOnClickListener {
+            monthOffset = 0
+            loadReport()
+        }
+        b.chipLastMonth.setOnClickListener {
+            monthOffset = -1
+            loadReport()
+        }
+    }
+
+    private fun loadReport() {
+        val userId = session.getUserId()
+        val start  = DateUtils.monthStart(monthOffset)
+        val end    = DateUtils.monthEnd(monthOffset)
+        val db     = AppDatabase.getDatabase(requireContext())
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val income   = db.incomeDao().getTotalIncome(userId, start, end).value ?: 0.0
+            val fodder   = db.expenseDao().getCategoryTotal(userId, ExpenseCategory.FODDER, start, end)
+            val medical  = db.expenseDao().getCategoryTotal(userId, ExpenseCategory.MEDICAL, start, end)
+            val labor    = db.expenseDao().getCategoryTotal(userId, ExpenseCategory.LABOR, start, end)
+            val expenses = fodder + medical + labor
+            val profit   = income - expenses
+
+            b.tvIncome.text  = CurrencyUtils.format(income)
+            b.tvFodder.text  = CurrencyUtils.format(fodder)
+            b.tvMedical.text = CurrencyUtils.format(medical)
+            b.tvLabor.text   = CurrencyUtils.format(labor)
+
+            val isProfit = profit >= 0
+            b.tvNetProfit.text = CurrencyUtils.format(kotlin.math.abs(profit))
+            b.tvNetProfit.setTextColor(
+                resources.getColor(
+                    if (isProfit) R.color.profit_green else R.color.loss_red,
+                    null
+                )
+            )
+        }
+    }
+
+    private fun setupActionButtons() {
+        b.btnDownloadPdf.setOnClickListener { generateAndSavePdf() }
+        b.btnWhatsapp.setOnClickListener   { generateAndSharePdf(whatsapp = true) }
+        b.btnEmail.setOnClickListener      { generateAndSharePdf(whatsapp = false) }
+    }
+
+    private fun generateAndSavePdf() {
+        Snackbar.make(b.root, getString(R.string.pdf_generating), Snackbar.LENGTH_SHORT).show()
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val file = buildReportData()?.let {
+                    ReportGenerator(requireContext()).generatePdf(it)
+                }
+                if (file != null)
+                    Snackbar.make(b.root, getString(R.string.pdf_success),
+                        Snackbar.LENGTH_LONG).show()
+            } catch (e: Exception) {
+                Snackbar.make(b.root, getString(R.string.pdf_error),
+                    Snackbar.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun generateAndSharePdf(whatsapp: Boolean) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val data = buildReportData() ?: return@launch
+            val file = ReportGenerator(requireContext()).generatePdf(data)
+            if (whatsapp)
+                ReportGenerator(requireContext()).shareViaWhatsApp(file)
+            else
+                ReportGenerator(requireContext()).sharePdf(file)
+        }
+    }
+
+    private suspend fun buildReportData(): MonthlyReportData? {
+        val userId  = session.getUserId()
+        val start   = DateUtils.monthStart(monthOffset)
+        val end     = DateUtils.monthEnd(monthOffset)
+        val db      = AppDatabase.getDatabase(requireContext())
+
+        val income  = db.incomeDao().getIncomeForReport(userId, start, end)
+        val expense = db.expenseDao().getExpensesForReport(userId, start, end)
+
+        return MonthlyReportData(
+            monthYear    = DateUtils.formatMonthYear(start),
+            totalIncome  = income.sumOf { it.totalAmount },
+            fodderExp    = expense.filter { it.category == ExpenseCategory.FODDER }.sumOf { it.amount },
+            medicalExp   = expense.filter { it.category == ExpenseCategory.MEDICAL }.sumOf { it.amount },
+            laborExp     = expense.filter { it.category == ExpenseCategory.LABOR }.sumOf { it.amount },
+            totalLiters  = income.sumOf { it.litersProduced },
+            farmerName   = session.getName(),
+            farmName     = session.getFarm()
+        )
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+```
+
+---
+
+## PART 7: NAVIGATION
+
+### nav_graph.xml (Complete)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- ══════ AUTH FLOW ══════ -->
+    <fragment android:id="@+id/splashFragment"
+        android:name="…ui.auth.SplashFragment">
+        <action android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"/>
+        <action android:id="@+id/action_splash_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"/>
+    </fragment>
+
+    <fragment android:id="@+id/loginFragment"
+        android:name="…ui.auth.LoginFragment">
+        <action android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"/>
+        <action android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"/>
+    </fragment>
+
+    <fragment android:id="@+id/registerFragment"
+        android:name="…ui.auth.RegisterFragment">
+        <action android:id="@+id/action_register_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/slide_in_up"/>
+    </fragment>
+
+    <!-- ══════ MAIN APP SCREENS ══════ -->
+    <fragment android:id="@+id/dashboardFragment"
+        android:name="…ui.dashboard.DashboardFragment">
+        <action android:id="@+id/action_dashboard_to_addIncome"
+            app:destination="@id/addIncomeFragment"
+            app:enterAnim="@anim/slide_in_up"/>
+        <action android:id="@+id/action_dashboard_to_addExpense"
+            app:destination="@id/addExpenseFragment"
+            app:enterAnim="@anim/slide_in_up"/>
+        <action android:id="@+id/action_dashboard_to_cowAnalysis"
+            app:destination="@id/cowAnalysisFragment"
+            app:enterAnim="@anim/slide_in_right"/>
+        <action android:id="@+id/action_dashboard_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"/>
+    </fragment>
+
+    <fragment android:id="@+id/addIncomeFragment"
+        android:name="…ui.income.AddIncomeFragment"/>
+
+    <fragment android:id="@+id/addExpenseFragment"
+        android:name="…ui.expense.AddExpenseFragment"/>
+
+    <fragment android:id="@+id/cowAnalysisFragment"
+        android:name="…ui.cowanalysis.CowAnalysisFragment"/>
+
+    <fragment android:id="@+id/monthlyReportFragment"
+        android:name="…ui.reports.MonthlyReportFragment"/>
+
+</navigation>
+```
+
+---
+
+## PART 8: MAINACTIVITY
+
+### MainActivity.kt
+```kotlin
+package com.dairyfarm.profittracker
+
+import android.content.Context
+import android.os.Bundle
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.dairyfarm.profittracker.databinding.ActivityMainBinding
+import com.dairyfarm.profittracker.utils.LanguageHelper
+import com.dairyfarm.profittracker.utils.SessionManager
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
+    // Apply language BEFORE setContentView
+    override fun attachBaseContext(base: Context) {
+        val lang = SessionManager(base).getLanguage()
+        super.attachBaseContext(LanguageHelper.applyLanguage(base, lang))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setupNavigation()
+    }
+
+    private fun setupNavigation() {
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val nav = navHost.navController
+
+        binding.bottomNavView.setupWithNavController(nav)
+
+        // Hide bottom nav on auth screens
+        val authScreens = setOf(
+            R.id.splashFragment,
+            R.id.loginFragment,
+            R.id.registerFragment
+        )
+        nav.addOnDestinationChangedListener { _, dest, _ ->
+            binding.bottomNavView.visibility =
+                if (dest.id in authScreens) View.GONE else View.VISIBLE
+        }
+    }
+}
+```
+
+---
+
+## PART 9: COMPLETE NAVIGATION FLOW DIAGRAM
+
+```
+╔══════════════════════════════════════════════════════════════════╗
+║         DAIRY FARM PROFIT TRACKER — COMPLETE FLOW MAP           ║
+╚══════════════════════════════════════════════════════════════════╝
+
+  APP LAUNCH
+      │
+      ▼
+  ┌─────────────────────────────────────────────┐
+  │  🐄  SPLASH SCREEN (2.5 sec)                │
+  │  • App logo + tagline                       │
+  │  • EN: "Smart Farming. Better Profits."     │
+  │  • KN: "ಸ್ಮಾರ್ಟ್ ಕೃಷಿ. ಉತ್ತಮ ಲಾಭ."          │
+  └──────────────┬──────────────────────────────┘
+                 │
+      ┌──────────┴──────────┐
+      │ isLoggedIn() ?      │
+      │  YES         NO     │
+      ▼              ▼      │
+  Dashboard      LOGIN      │
+  (skip)         SCREEN ────┘
+
+  ┌─────────────────────────────────────────────┐
+  │  🔐  LOGIN SCREEN                           │
+  │  ┌─────────────────────────────────────┐   │
+  │  │ 🌐 [Language / ಭಾಷೆ] chip toggle   │   │
+  │  │                                     │   │
+  │  │ 📱 Mobile Number ________________   │   │
+  │  │ 🔒 Password      ________________   │   │
+  │  │         [Forgot Password?]          │   │
+  │  │                                     │   │
+  │  │  ┌──────────────────────────────┐  │   │
+  │  │  │    ✅  LOGIN / ಲಾಗಿನ್        │  │   │
+  │  │  └──────────────────────────────┘  │   │
+  │  │                                     │   │
+  │  │  ─────────── OR / ಅಥವಾ ──────────  │   │
+  │  │                                     │   │
+  │  │  ┌──────────────────────────────┐  │   │
+  │  │  │ 👤 Guest / ಅತಿಥಿ Continue   │  │   │
+  │  │  └──────────────────────────────┘  │   │
+  │  │                                     │   │
+  │  │  No account? [Register / ನೋಂದಾಯಿ] │   │
+  │  └─────────────────────────────────────┘   │
+  └──────────────┬──────────────────────────────┘
+                 │
+        ┌────────┴──────────┐
+        │ Login Success?    │
+        │  YES       NO→    │
+        ▼          Register │
+  ┌─────────────────────────────────────────────┐
+  │  📝  REGISTER SCREEN                        │
+  │  • Farmer Name / ರೈತರ ಹೆಸರು               │
+  │  • Farm Name / ಫಾರ್ಮ್ ಹೆಸರು                │
+  │  • Village / ಗ್ರಾಮ                          │
+  │  • Mobile + Password + Confirm              │
+  │  [Create Account / ಖಾತೆ ತೆರೆಯಿರಿ]          │
+  └──────────────┬──────────────────────────────┘
+                 │ Success → auto-login
+                 ▼
+  ╔═════════════════════════════════════════════╗
+  ║  🏠  SCREEN 1: DASHBOARD (Home)             ║
+  ║                                             ║
+  ║  Good Morning, [Farmer Name]          [🚪]  ║
+  ║  ┌───────────────────────────────────────┐  ║
+  ║  │  🟢 THIS MONTH — FINANCIAL HEALTH     │  ║
+  ║  │  ✓ PROFIT / ✗ LOSS          [↑ / ↓]  │  ║
+  ║  │  ₹12,450                              │  ║
+  ║  │  ─────────────────────────────────── │  ║
+  ║  │  Per Liter │ Total Liters │ Income    │  ║
+  ║  │  ₹4.20     │   2,964 L    │ ₹74,100  │  ║
+  ║  └───────────────────────────────────────┘  ║
+  ║  ┌───────────────────────────────────────┐  ║
+  ║  │ Where Money Goes    [View Cow Details]│  ║
+  ║  │  ┌──────── PIE CHART ──────────────┐ │  ║
+  ║  │  │  🟠 Fodder  🔴 Medical  🔵 Labor│ │  ║
+  ║  │  └────────────────────────────────┘ │  ║
+  ║  └───────────────────────────────────────┘  ║
+  ║  [+ Add Income]    [+ Add Expense (outlined)]║
+  ╚══════════════════╤══════════════════════════╝
+                     │
+     ┌───────────────┼───────────────────┐
+     │               │                   │
+     ▼               ▼                   ▼
+  ┌──────────┐  ┌──────────┐   [View Details]
+  │SCREEN 2  │  │SCREEN 3  │       │
+  │ MILK     │  │ EXPENSE  │       ▼
+  │ SLIP     │  │ TRACKER  │   ┌──────────┐
+  │          │  │          │   │SCREEN 4  │
+  │📅 Date   │  │ [🌾]     │   │ COW-WISE │
+  │🐄 Cow ▼  │  │ Fodder   │   │ ANALYSIS │
+  │          │  │ [💊]     │   │          │
+  │ Liters:  │  │ Medical  │   │ 🐄 COW-1 │
+  │ [  0.0 ]L│  │ [👷]     │   │ ▓▓▓░  75%│
+  │          │  │ Labor    │   │ ₹4,200   │
+  │ Fat %:   │  │          │   │          │
+  │ [  0.0 ]%│  │ Amount:  │   │ 🐄 COW-2 │
+  │          │  │ [₹____]  │   │ ▓▓░░  50%│
+  │ Est:₹XXX │  │ Note:    │   │ ₹2,800   │
+  │          │  │ [______] │   │          │
+  │ [SAVE ✓] │  │ [SAVE ✓] │   │[Sort ▼]  │
+  └────┬─────┘  └────┬─────┘   └──────────┘
+       │              │
+       └──────┬───────┘
+              │ navigate back
+              │ Dashboard refreshes
+              ▼
+          Dashboard
+
+  ── BOTTOM NAVIGATION BAR ──────────────────────
+  [🏠 Dashboard] [🐄 Cows] [📊 Reports]
+                                   │
+                                   ▼
+                          ┌──────────────────┐
+                          │  SCREEN 5:       │
+                          │  MONTHLY REPORT  │
+                          │                  │
+                          │ [This Month] [Last│
+                          │              Month]│
+                          │ ┌──────────────┐ │
+                          │ │ Income  ₹74k │ │
+                          │ │ Fodder  ₹30k │ │
+                          │ │ Medical  ₹5k │ │
+                          │ │ Labor   ₹10k │ │
+                          │ │ ──────────── │ │
+                          │ │ NET ₹29,100  │ │
+                          │ └──────────────┘ │
+                          │ [📄 Download PDF] │
+                          │ [WhatsApp][Email] │
+                          └──────────────────┘
+
+══════════════════════════════════════════════════
+  LANGUAGE COVERAGE MAP (EN → KN)
+══════════════════════════════════════════════════
+  Splash     Smart Farming    → ಸ್ಮಾರ್ಟ್ ಕೃಷಿ
+  Login      Welcome Back     → ಮರಳಿ ಸ್ವಾಗತ
+  Dashboard  Profit           → ಲಾಭ
+  Dashboard  Loss             → ನಷ್ಟ
+  Income     Log Milk Slip    → ಹಾಲಿನ ಚೀಟಿ
+  Expense    Fodder           → ಮೇವು
+  Expense    Medical          → ವೈದ್ಯಕೀಯ
+  Expense    Labor            → ಕಾರ್ಮಿಕ
+  Analysis   Cow-wise         → ಹಸು-ವಾರು
+  Report     Download PDF     → PDF ಡೌನ್‌ಲೋಡ್
+  Nav        Dashboard        → ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+  Nav        Cows             → ಹಸುಗಳು
+  Nav        Reports          → ವರದಿಗಳು
+══════════════════════════════════════════════════
+```
+
+This complete SOP document covers every layer of the app from **project structure → build config → database → utilities → all 7 screens (Splash + Login + Register + 5 main screens) → navigation → language system** with full English and Kannada support across 90+ string pairs.
